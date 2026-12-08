@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="SkillNest System Architecture Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c94a1e" />
+    </marker>
+    <style>
+      .title { font: 800 22px "Plus Jakarta Sans", "Segoe UI", sans-serif; fill: #121826; }
+      .subtitle { font: 500 13px "Inter", "Segoe UI", sans-serif; fill: #64748b; }
+      .col-title { font: 700 12px "Inter", "Segoe UI", sans-serif; fill: #475569; letter-spacing: 0.08em; text-transform: uppercase; }
+      .box-title { font: 700 14px "Plus Jakarta Sans", "Segoe UI", sans-serif; fill: #121826; }
+      .box-title-white { font: 700 14px "Plus Jakarta Sans", "Segoe UI", sans-serif; fill: #ffffff; }
+      .box-sub { font: 400 12px "Inter", "Segoe UI", sans-serif; fill: #475569; }
+      .box-sub-light { font: 400 12px "Inter", "Segoe UI", sans-serif; fill: #cbd5e1; }
+      .tag { font: 700 11px "Inter", "Segoe UI", sans-serif; fill: #c94a1e; }
+      .tag-teal { font: 700 11px "Inter", "Segoe UI", sans-serif; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="640" rx="20" fill="#fbf9f6" stroke="#e2ddd5" stroke-width="2" />
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">SkillNest — System Architecture</text>
+  <text x="36" y="62" class="subtitle">Role-Adaptive React Workspace · Zod-Validated Express API · Global Error Handler · MongoDB Atlas</text>
+
+  <!-- Column 1 Container: Frontend -->
+  <rect x="32" y="84" width="336" height="456" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="50" y="110" class="col-title">1. Client &amp; Role-Adaptive UI (React 18 + TS)</text>
+
+  <!-- Public Landing -->
+  <rect x="48" y="126" width="304" height="78" rx="12" fill="#fdf2ed" stroke="#f5cbbd" stroke-width="1.5" />
+  <text x="64" y="150" class="box-title">Public Marketing Landing (/)</text>
+  <text x="64" y="170" class="box-sub">Floating Bubble Nav · Smooth Scroll · Catalog</text>
+  <text x="64" y="188" class="tag">PublicLayout (Header + Footer)</text>
+
+  <!-- Standalone Auth -->
+  <rect x="48" y="218" width="304" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="64" y="242" class="box-title">Standalone Auth (/login · /register)</text>
+  <text x="64" y="262" class="box-sub">Full-viewport JWT login &amp; signup (No Nav/Footer)</text>
+  <text x="64" y="280" class="box-sub">1-Click Demo Fill: Student | Admin</text>
+
+  <!-- Student Workspace -->
+  <rect x="48" y="306" width="304" height="104" rx="12" fill="#ecfdf5" stroke="#99f6e4" stroke-width="1.5" />
+  <text x="64" y="330" class="box-title">Student Sidebar Workspace (/dashboard*)</text>
+  <text x="64" y="350" class="box-sub">Overview · My Enrolled Courses · Catalog</text>
+  <text x="64" y="368" class="box-sub">Interactive 5-Stage Milestone Flowchart &amp; Badges</text>
+  <text x="64" y="392" class="tag-teal">ProtectedRoute (studentOnly)</text>
+
+  <!-- Admin Console -->
+  <rect x="48" y="424" width="304" height="100" rx="12" fill="#121826" />
+  <text x="64" y="448" class="box-title-white">Admin Sidebar Console (/admin*)</text>
+  <text x="64" y="468" class="box-sub-light">Overview &amp; Revenue · Course CRUD &amp; Clone</text>
+  <text x="64" y="486" class="box-sub-light">Learners &amp; Enrollments Roster · Catalog Preview</text>
+  <text x="64" y="508" class="tag" style="fill:#fdba74;">ProtectedRoute (requireAdmin · No Student Links)</text>
+
+  <!-- Column 2 Container: Backend API -->
+  <rect x="404" y="84" width="340" height="456" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="422" y="110" class="col-title">2. TypeScript Express API (/api/v1)</text>
+
+  <!-- Security Middleware -->
+  <rect x="420" y="126" width="308" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="436" y="150" class="box-title">Security &amp; Edge Middleware</text>
+  <text x="436" y="170" class="box-sub">Helmet Headers · CORS Origin · 64kb JSON Limit</text>
+  <text x="436" y="188" class="box-sub">Auth Rate Limiter (40 req / 15 min)</text>
+
+  <!-- Auth & RBAC -->
+  <rect x="420" y="214" width="308" height="76" rx="12" fill="#eef3f8" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="436" y="238" class="box-title">JWT Auth &amp; Role Guards</text>
+  <text x="436" y="258" class="box-sub">requireAuth · optionalAuth · requireRole('admin')</text>
+  <text x="436" y="276" class="box-sub">bcryptjs Password Hashing · Strict Role Isolation</text>
+
+  <!-- Zod Validation -->
+  <rect x="420" y="304" width="308" height="76" rx="12" fill="#fdf2ed" stroke="#f5cbbd" stroke-width="1.5" />
+  <text x="436" y="328" class="box-title">Zod Validation Middleware</text>
+  <text x="436" y="348" class="box-sub">validate(body, params, query) via .strict() schemas</text>
+  <text x="436" y="366" class="tag">Blocks malformed payloads &amp; role escalation</text>
+
+  <!-- Modular Service Layer -->
+  <rect x="420" y="394" width="308" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="436" y="418" class="box-title">Modular Application Layers</text>
+  <text x="436" y="440" class="box-sub">1. Routes (/auth, /courses, /enrollments)</text>
+  <text x="436" y="458" class="box-sub">2. Controllers (wrapped in asyncHandler)</text>
+  <text x="436" y="476" class="box-sub">3. Services (seat caps, progress, admin roster)</text>
+  <text x="436" y="494" class="box-sub">4. Mongoose Models (User, Course, Enrollment)</text>
+
+  <!-- Column 3 Container: Data & Error Handling -->
+  <rect x="780" y="84" width="308" height="456" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="798" y="110" class="col-title">3. Data &amp; Error Governance</text>
+
+  <!-- MongoDB Atlas -->
+  <rect x="796" y="126" width="276" height="166" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+  <text x="812" y="152" class="box-title">MongoDB Atlas (skillnest DB)</text>
+  <text x="812" y="176" class="box-sub">• users (unique email, hashed pwd, role)</text>
+  <text x="812" y="198" class="box-sub">• courses (12 seeded cohorts &amp; labs)</text>
+  <text x="812" y="220" class="box-sub">• enrollments (unique { user, course })</text>
+  <text x="812" y="242" class="box-sub">• progressPercent (0–100) &amp; status</text>
+  <text x="812" y="272" class="tag-teal">Hosted Cluster · Mongoose ODM</text>
+
+  <!-- Global Error Handler -->
+  <rect x="796" y="310" width="276" height="214" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+  <text x="812" y="336" class="box-title">Global Error Handler</text>
+  <text x="812" y="356" class="tag">error.middleware.ts + notFoundHandler</text>
+  <text x="812" y="382" class="box-sub">• ApiError → Operational HTTP status</text>
+  <text x="812" y="402" class="box-sub">• ZodError → 400 VALIDATION_ERROR</text>
+  <text x="812" y="422" class="box-sub">• CastError → 400 INVALID_ID</text>
+  <text x="812" y="442" class="box-sub">• Code 11000 → 409 DUPLICATE_RESOURCE</text>
+  <text x="812" y="462" class="box-sub">• JWT Errors → 401 UNAUTHORIZED</text>
+  <text x="812" y="482" class="box-sub">• Uncaught → 500 (stack hidden in prod)</text>
+
+  <!-- Bottom Deployment & Marketing Strip -->
+  <rect x="32" y="556" width="1056" height="58" rx="14" fill="#f4efe8" stroke="#e2ddd5" stroke-width="1.5" />
+  <text x="52" y="582" class="box-title">External Ecosystem &amp; Deployment Pipeline</text>
+  <text x="52" y="601" class="box-sub">WordPress Marketing Site (Home · About · Courses · Contact) ──▶ Vercel React Frontend ──▶ Render Express API ──▶ MongoDB Atlas</text>
+
+  <!-- Connector Arrows -->
+  <line x1="368" y1="260" x2="398" y2="260" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)" />
+  <line x1="368" y1="456" x2="398" y2="456" stroke="#c94a1e" stroke-width="2.2" marker-end="url(#arrow-accent)" />
+  <line x1="744" y1="220" x2="774" y2="220" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)" />
+  <line x1="744" y1="420" x2="774" y2="420" stroke="#c94a1e" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)" />
+</svg>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillNest — UI/UX Wireframes</title>
+    <style>
+      body { font-family: Inter, system-ui, sans-serif; margin: 0; background: #fbf9f6; color: #121826; padding: 2rem; }
+      h1 { margin-top: 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.5rem; }
+      .screen { background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+      .screen-title { font-weight: 800; font-size: 1rem; margin: 0 0 0.75rem; color: #c94a1e; text-transform: uppercase; letter-spacing: 0.04em; }
+      .wf-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 0.75rem; margin-bottom: 0.65rem; background: #f8fafc; font-size: 0.84rem; }
+      .wf-bubble-nav { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 0.45rem 0.85rem; margin-bottom: 0.85rem; font-weight: 600; font-size: 0.78rem; background: #fff; }
+      .wf-nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.75rem; font-weight: 700; font-size: 0.84rem; }
+      .wf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .wf-row-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.75rem; }
+      .wf-sidebar-shell { display: grid; grid-template-columns: 155px 1fr; gap: 0.85rem; }
+      .wf-sidebar { background: #121826; color: #e2e8f0; border-radius: 10px; padding: 0.75rem; font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
+      .wf-btn { display: inline-block; background: #121826; color: #fff; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+      .wf-btn-accent { background: #c94a1e; }
+      .wf-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+      .wf-table th, .wf-table td { border: 1px solid #cbd5e1; padding: 0.42rem; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <h1>SkillNest — Low/Mid-Fidelity UI/UX Wireframes</h1>
+    <p>Open this file in Chrome/Edge and capture screenshots or print to PDF for the SMARRTIF AI assignment submission.</p>
+
+    <div class="grid">
+      <!-- Screen 1 -->
+      <section class="screen">
+        <div class="screen-title">1. Landing Page (Public + Floating Bubble Nav)</div>
+        <div class="wf-bubble-nav">
+          <span>[SkillNest]</span>
+          <span>Home · Tracks · How It Works · Programs · FAQ</span>
+          <span class="wf-btn wf-btn-accent">Get Started</span>
+        </div>
+        <div class="wf-row-2">
+          <div class="wf-box">
+            <strong>EDITORIAL HERO</strong><br />
+            "Learn practical skills you can actually ship"<br /><br />
+            <span class="wf-btn wf-btn-accent">Create Account</span>
+            <span class="wf-btn">Explore Cohorts</span>
+          </div>
+          <div class="wf-box" style="text-align:center;">
+            [Studio Cohort Photo]<br />
+            + Floating Seat Status<br />
+            + 94% Completion Badge
+          </div>
+        </div>
+        <div class="wf-box">
+          <strong>Interactive Track Switcher</strong> (UI/UX · Full-Stack · AI &amp; Data) + <strong>Live MongoDB Cohorts</strong> + <strong>Testimonials &amp; FAQ</strong>
+        </div>
+      </section>
+
+      <!-- Screen 2 -->
+      <section class="screen">
+        <div class="screen-title">2. Standalone Login / Register (/login · /register)</div>
+        <div class="wf-nav"><span>[SkillNest]</span><span>← Back to Home (No Header / No Footer)</span></div>
+        <div class="wf-row-2">
+          <div class="wf-box" style="background:#121826; color:#fff; border-style:solid;">
+            <strong>Workspace Value Props</strong><br />
+            • JWT Auth + Bcrypt<br />
+            • Role-Based Sidebars<br />
+            • Student &amp; Admin Portals
+          </div>
+          <div class="wf-box">
+            <div style="display:flex; gap:0.4rem; margin-bottom:0.55rem;">
+              <span class="wf-btn wf-btn-accent">Sign In</span>
+              <span class="wf-btn">Register</span>
+            </div>
+            <div class="wf-box">Email [_______________]</div>
+            <div class="wf-box">Password [____________]</div>
+            <span class="wf-btn wf-btn-accent">Sign In to Workspace</span>
+            <p style="font-size:0.72rem; color:#475569; margin-bottom:0;">Demo: [Student] [Admin]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3 -->
+      <section class="screen">
+        <div class="screen-title">3. Course Listing (12 Courses + Sort &amp; Filters)</div>
+        <div class="wf-box">
+          <strong>Category Pills:</strong> [All] [Web Dev] [UI/UX] [AI &amp; Data] [Cloud] [Product]
+        </div>
+        <div class="wf-box">
+          <strong>Filter Bar:</strong> [Search] | [Format v] | [Level v] | [Sort: Popular / Price v]
+        </div>
+        <div class="wf-row">
+          <div class="wf-box"><strong>UI/UX Sprint</strong><br />3 wks · ₹1,499<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
+          <div class="wf-box"><strong>MERN Bootcamp</strong><br />6 wks · ₹2,999<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
+          <div class="wf-box"><strong>Prompt Lab</strong><br />1 wk · ₹499<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
+        </div>
+      </section>
+
+      <!-- Screen 4 -->
+      <section class="screen">
+        <div class="screen-title">4. Course Detail Page + Student Milestone Flowchart</div>
+        <div class="wf-row-2">
+          <div>
+            <div class="wf-box"><strong>[Category] [Course] [Level]</strong><br />Title &amp; Full Overview</div>
+            <div class="wf-box"><strong>Numbered Syllabus Modules</strong><br />1. Foundations · 2. Guided Lab · 3. Capstone</div>
+            <div class="wf-box"><strong>Milestone Flowchart (Student Dashboard)</strong><br />(0%) → (25%) → (50%) → (75%) → (100% Certified)</div>
+          </div>
+          <div class="wf-box">
+            <strong>Tuition Sidebar</strong><br />
+            Fee: ₹1,499<br />
+            Seats: 42 / 45<br /><br />
+            <span class="wf-btn wf-btn-accent">Enroll in Cohort</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 5 -->
+      <section class="screen" style="grid-column: 1 / -1;">
+        <div class="screen-title">5. Admin Dashboard Sidebar Workspace (Role-Isolated, No Header/Footer)</div>
+        <div class="wf-sidebar-shell">
+          <div class="wf-sidebar">
+            <strong>Admin Console</strong>
+            <span style="background:#c94a1e; padding:0.25rem 0.45rem; border-radius:6px;">Admin Overview</span>
+            <span>Manage Courses (CRUD)</span>
+            <span>Learners &amp; Enrollments</span>
+            <span>Catalog Preview</span>
+            <span>Account &amp; Security</span>
+            <span style="margin-top:auto; color:#fca5a5;">Sign Out</span>
+          </div>
+          <div>
+            <div class="wf-row" style="margin-bottom:0.65rem;">
+              <div class="wf-box">Total Offerings (12)</div>
+              <div class="wf-box">Active Enrollments</div>
+              <div class="wf-box">Est. Cohort Revenue (₹)</div>
+            </div>
+            <div style="margin-bottom:0.55rem; text-align:right;">
+              <span class="wf-btn wf-btn-accent">+ Create Course Modal</span>
+            </div>
+            <table class="wf-table">
+              <thead>
+                <tr><th>Title</th><th>Category</th><th>Price</th><th>Seats</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>UI/UX Wireframing Sprint</td><td>UI/UX Design</td><td>₹1,499</td><td>4 / 45</td><td>[● Published]</td><td>[Edit] [Clone] [Delete]</td></tr>
+                <tr><td>Full-Stack MERN Bootcamp</td><td>Web Development</td><td>₹2,999</td><td>8 / 60</td><td>[● Published]</td><td>[Edit] [Clone] [Delete]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
