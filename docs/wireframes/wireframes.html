@@ -3,149 +3,781 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkillNest — UI/UX Wireframes</title>
+    <title>SkillNest — UI/UX Wireframe &amp; Design System Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      body { font-family: Inter, system-ui, sans-serif; margin: 0; background: #fbf9f6; color: #121826; padding: 2rem; }
-      h1 { margin-top: 0; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.5rem; }
-      .screen { background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-      .screen-title { font-weight: 800; font-size: 1rem; margin: 0 0 0.75rem; color: #c94a1e; text-transform: uppercase; letter-spacing: 0.04em; }
-      .wf-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 0.75rem; margin-bottom: 0.65rem; background: #f8fafc; font-size: 0.84rem; }
-      .wf-bubble-nav { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 0.45rem 0.85rem; margin-bottom: 0.85rem; font-weight: 600; font-size: 0.78rem; background: #fff; }
-      .wf-nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.75rem; font-weight: 700; font-size: 0.84rem; }
-      .wf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-      .wf-row-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.75rem; }
-      .wf-sidebar-shell { display: grid; grid-template-columns: 155px 1fr; gap: 0.85rem; }
-      .wf-sidebar { background: #121826; color: #e2e8f0; border-radius: 10px; padding: 0.75rem; font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
-      .wf-btn { display: inline-block; background: #121826; color: #fff; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
-      .wf-btn-accent { background: #c94a1e; }
-      .wf-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-      .wf-table th, .wf-table td { border: 1px solid #cbd5e1; padding: 0.42rem; text-align: left; }
+      :root {
+        --canvas: #f4f2ee;
+        --paper: #ffffff;
+        --ink: #121826;
+        --muted: #64748b;
+        --line: #dbe2ea;
+        --accent: #c94a1e;
+        --accent-soft: #fdf2ed;
+        --teal: #0f766e;
+        --teal-soft: #ecfdf5;
+        --sand: #f8f5f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background-color: var(--canvas);
+        background-image: radial-gradient(#d5d0c8 1px, transparent 1px);
+        background-size: 20px 20px;
+        padding: 2.25rem 1.5rem 4rem;
+      }
+
+      .board-wrap {
+        max-width: 1260px;
+        margin: 0 auto;
+      }
+
+      /* Board Header */
+      .board-header {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.5rem 1.75rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 8px 24px -10px rgba(18, 24, 38, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .board-header h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        margin: 0 0 0.25rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.025em;
+      }
+
+      .board-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .print-btn {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 0.6rem 1.15rem;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Design Tokens Strip */
+      .tokens-strip {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .swatch-group {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .swatch-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+      }
+
+      /* Screen Grid */
+      .frames-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem;
+      }
+
+      @media (max-width: 980px) {
+        .frames-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .frame-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 14px 34px -14px rgba(18, 24, 38, 0.12);
+        display: flex;
+        flex-direction: column;
+        break-inside: avoid;
+      }
+
+      .frame-meta {
+        padding: 0.85rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        background: #fafaf9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .frame-num {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #f5cbbd;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+      }
+
+      .frame-name {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+
+      .frame-route {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* Browser Chrome Mock */
+      .browser-shell {
+        margin: 1rem;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fbf9f6;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .browser-bar {
+        background: #f1f5f9;
+        border-bottom: 1px solid #cbd5e1;
+        padding: 0.45rem 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .dots {
+        display: flex;
+        gap: 0.3rem;
+      }
+
+      .dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #cbd5e1;
+      }
+
+      .url-pill {
+        flex: 1;
+        background: #fff;
+        border: 1px solid #dbe2ea;
+        border-radius: 999px;
+        padding: 0.16rem 0.65rem;
+        font-size: 0.7rem;
+        color: var(--muted);
+        font-family: ui-monospace, monospace;
+      }
+
+      .viewport {
+        padding: 0.9rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      /* Wireframe Primitives */
+      .wf-bubble-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 0.35rem 0.7rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .wf-nav-pills {
+        display: flex;
+        gap: 0.45rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .wf-btn {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .wf-btn-accent {
+        background: var(--accent);
+      }
+
+      .wf-btn-outline {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid #cbd5e1;
+      }
+
+      .wf-box {
+        background: #fff;
+        border: 1px solid #dbe2ea;
+        border-radius: 9px;
+        padding: 0.65rem;
+        font-size: 0.72rem;
+      }
+
+      .wf-media {
+        background: repeating-linear-gradient(
+          -45deg,
+          #f1f5f9,
+          #f1f5f9 8px,
+          #e2e8f0 8px,
+          #e2e8f0 16px
+        );
+        border: 1.5px dashed #94a3b8;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #475569;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.75rem;
+      }
+
+      .wf-line {
+        height: 7px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        margin-bottom: 0.35rem;
+      }
+
+      .wf-line.dark {
+        background: #1e293b;
+        height: 9px;
+      }
+
+      .wf-line.short {
+        width: 58%;
+      }
+
+      .wf-line.med {
+        width: 82%;
+      }
+
+      .wf-cols-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 0.65rem;
+      }
+
+      .wf-cols-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+
+      .wf-sidebar-layout {
+        display: grid;
+        grid-template-columns: 124px 1fr;
+        gap: 0.65rem;
+        flex: 1;
+      }
+
+      .wf-sidebar {
+        background: var(--ink);
+        color: #cbd5e1;
+        border-radius: 10px;
+        padding: 0.65rem 0.5rem;
+        font-size: 0.66rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.32rem;
+      }
+
+      .wf-side-item {
+        padding: 0.28rem 0.42rem;
+        border-radius: 6px;
+      }
+
+      .wf-side-item.active {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .wf-flow-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.35rem;
+        align-items: center;
+        text-align: center;
+        font-size: 0.64rem;
+      }
+
+      .wf-node {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        margin: 0 auto 0.25rem;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        border: 2px solid #cbd5e1;
+        background: #fff;
+      }
+
+      .wf-node.done {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+
+      .wf-node.current {
+        background: var(--accent);
+        border-color: #fed7aa;
+        color: #fff;
+      }
+
+      .wf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.66rem;
+      }
+
+      .wf-table th,
+      .wf-table td {
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.35rem 0.4rem;
+        text-align: left;
+      }
+
+      .wf-table th {
+        color: var(--muted);
+        background: #f8fafc;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+      }
+
+      .wf-pill {
+        display: inline-block;
+        padding: 0.12rem 0.42rem;
+        border-radius: 999px;
+        font-size: 0.6rem;
+        font-weight: 700;
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          padding: 0.5rem;
+        }
+        .print-btn {
+          display: none;
+        }
+        .frames-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
-    <h1>SkillNest — Low/Mid-Fidelity UI/UX Wireframes</h1>
-    <p>Open this file in Chrome/Edge and capture screenshots or print to PDF for the SMARRTIF AI assignment submission.</p>
+    <div class="board-wrap">
+      <header class="board-header">
+        <div>
+          <h1>SkillNest — UI/UX Wireframe &amp; Information Architecture Board</h1>
+          <p>
+            Mid-fidelity wireframe specifications across Public, Standalone Auth, Student Workspace,
+            and Role-Isolated Admin Console.
+          </p>
+        </div>
+        <button type="button" class="print-btn" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+      </header>
 
-    <div class="grid">
-      <!-- Screen 1 -->
-      <section class="screen">
-        <div class="screen-title">1. Landing Page (Public + Floating Bubble Nav)</div>
-        <div class="wf-bubble-nav">
-          <span>[SkillNest]</span>
-          <span>Home · Tracks · How It Works · Programs · FAQ</span>
-          <span class="wf-btn wf-btn-accent">Get Started</span>
+      <div class="tokens-strip">
+        <strong style="font-size: 0.84rem">Design System Tokens:</strong>
+        <div class="swatch-group">
+          <span class="swatch"><span class="swatch-dot" style="background: #fbf9f6"></span>Canvas #FBF9F6</span>
+          <span class="swatch"><span class="swatch-dot" style="background: #121826"></span>Ink #121826</span>
+          <span class="swatch"><span class="swatch-dot" style="background: #c94a1e"></span>Terracotta #C94A1E</span>
+          <span class="swatch"><span class="swatch-dot" style="background: #0f766e"></span>Teal #0F766E</span>
+          <span class="swatch">Fonts: Plus Jakarta Sans · Instrument Serif · Inter</span>
         </div>
-        <div class="wf-row-2">
-          <div class="wf-box">
-            <strong>EDITORIAL HERO</strong><br />
-            "Learn practical skills you can actually ship"<br /><br />
-            <span class="wf-btn wf-btn-accent">Create Account</span>
-            <span class="wf-btn">Explore Cohorts</span>
-          </div>
-          <div class="wf-box" style="text-align:center;">
-            [Studio Cohort Photo]<br />
-            + Floating Seat Status<br />
-            + 94% Completion Badge
-          </div>
-        </div>
-        <div class="wf-box">
-          <strong>Interactive Track Switcher</strong> (UI/UX · Full-Stack · AI &amp; Data) + <strong>Live MongoDB Cohorts</strong> + <strong>Testimonials &amp; FAQ</strong>
-        </div>
-      </section>
+      </div>
 
-      <!-- Screen 2 -->
-      <section class="screen">
-        <div class="screen-title">2. Standalone Login / Register (/login · /register)</div>
-        <div class="wf-nav"><span>[SkillNest]</span><span>← Back to Home (No Header / No Footer)</span></div>
-        <div class="wf-row-2">
-          <div class="wf-box" style="background:#121826; color:#fff; border-style:solid;">
-            <strong>Workspace Value Props</strong><br />
-            • JWT Auth + Bcrypt<br />
-            • Role-Based Sidebars<br />
-            • Student &amp; Admin Portals
-          </div>
-          <div class="wf-box">
-            <div style="display:flex; gap:0.4rem; margin-bottom:0.55rem;">
-              <span class="wf-btn wf-btn-accent">Sign In</span>
-              <span class="wf-btn">Register</span>
+      <div class="frames-grid">
+        <!-- Screen 1: Landing Page -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 01</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Public Marketing Landing Page</span>
             </div>
-            <div class="wf-box">Email [_______________]</div>
-            <div class="wf-box">Password [____________]</div>
-            <span class="wf-btn wf-btn-accent">Sign In to Workspace</span>
-            <p style="font-size:0.72rem; color:#475569; margin-bottom:0;">Demo: [Student] [Admin]</p>
+            <span class="frame-route">/</span>
           </div>
-        </div>
-      </section>
-
-      <!-- Screen 3 -->
-      <section class="screen">
-        <div class="screen-title">3. Course Listing (12 Courses + Sort &amp; Filters)</div>
-        <div class="wf-box">
-          <strong>Category Pills:</strong> [All] [Web Dev] [UI/UX] [AI &amp; Data] [Cloud] [Product]
-        </div>
-        <div class="wf-box">
-          <strong>Filter Bar:</strong> [Search] | [Format v] | [Level v] | [Sort: Popular / Price v]
-        </div>
-        <div class="wf-row">
-          <div class="wf-box"><strong>UI/UX Sprint</strong><br />3 wks · ₹1,499<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
-          <div class="wf-box"><strong>MERN Bootcamp</strong><br />6 wks · ₹2,999<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
-          <div class="wf-box"><strong>Prompt Lab</strong><br />1 wk · ₹499<br /><span class="wf-btn wf-btn-accent">Explore</span></div>
-        </div>
-      </section>
-
-      <!-- Screen 4 -->
-      <section class="screen">
-        <div class="screen-title">4. Course Detail Page + Student Milestone Flowchart</div>
-        <div class="wf-row-2">
-          <div>
-            <div class="wf-box"><strong>[Category] [Course] [Level]</strong><br />Title &amp; Full Overview</div>
-            <div class="wf-box"><strong>Numbered Syllabus Modules</strong><br />1. Foundations · 2. Guided Lab · 3. Capstone</div>
-            <div class="wf-box"><strong>Milestone Flowchart (Student Dashboard)</strong><br />(0%) → (25%) → (50%) → (75%) → (100% Certified)</div>
-          </div>
-          <div class="wf-box">
-            <strong>Tuition Sidebar</strong><br />
-            Fee: ₹1,499<br />
-            Seats: 42 / 45<br /><br />
-            <span class="wf-btn wf-btn-accent">Enroll in Cohort</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Screen 5 -->
-      <section class="screen" style="grid-column: 1 / -1;">
-        <div class="screen-title">5. Admin Dashboard Sidebar Workspace (Role-Isolated, No Header/Footer)</div>
-        <div class="wf-sidebar-shell">
-          <div class="wf-sidebar">
-            <strong>Admin Console</strong>
-            <span style="background:#c94a1e; padding:0.25rem 0.45rem; border-radius:6px;">Admin Overview</span>
-            <span>Manage Courses (CRUD)</span>
-            <span>Learners &amp; Enrollments</span>
-            <span>Catalog Preview</span>
-            <span>Account &amp; Security</span>
-            <span style="margin-top:auto; color:#fca5a5;">Sign Out</span>
-          </div>
-          <div>
-            <div class="wf-row" style="margin-bottom:0.65rem;">
-              <div class="wf-box">Total Offerings (12)</div>
-              <div class="wf-box">Active Enrollments</div>
-              <div class="wf-box">Est. Cohort Revenue (₹)</div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/</div>
             </div>
-            <div style="margin-bottom:0.55rem; text-align:right;">
-              <span class="wf-btn wf-btn-accent">+ Create Course Modal</span>
+            <div class="viewport">
+              <div class="wf-bubble-nav">
+                <strong>SkillNest</strong>
+                <span class="wf-nav-pills">Home · Tracks · Programs · FAQ</span>
+                <span><span class="wf-btn wf-btn-outline">Sign In</span> <span class="wf-btn wf-btn-accent">Get Started</span></span>
+              </div>
+
+              <div class="wf-cols-2">
+                <div class="wf-box">
+                  <span class="wf-pill" style="background: var(--sand); color: var(--ink)">Small-Cohort Platform</span>
+                  <div class="wf-line dark" style="margin-top: 0.5rem"></div>
+                  <div class="wf-line dark short"></div>
+                  <div class="wf-line med"></div>
+                  <div class="wf-line short"></div>
+                  <div style="margin-top: 0.55rem; display: flex; gap: 0.35rem">
+                    <span class="wf-btn wf-btn-accent">Create Free Account</span>
+                    <span class="wf-btn wf-btn-outline">Explore Cohorts</span>
+                  </div>
+                </div>
+                <div class="wf-media" style="min-height: 112px">
+                  Editorial Cohort Photo<br />
+                  + Floating Seat &amp; 94% Badges
+                </div>
+              </div>
+
+              <div class="wf-box">
+                <div style="font-weight: 700; margin-bottom: 0.4rem">Interactive Track Switcher &amp; Live Cohorts</div>
+                <div class="wf-cols-3">
+                  <div class="wf-box" style="background: var(--sand)">UI/UX Sprint<br /><strong>₹1,499</strong></div>
+                  <div class="wf-box" style="background: var(--sand)">MERN Bootcamp<br /><strong>₹2,999</strong></div>
+                  <div class="wf-box" style="background: var(--sand)">Prompt Lab<br /><strong>₹499</strong></div>
+                </div>
+              </div>
             </div>
-            <table class="wf-table">
-              <thead>
-                <tr><th>Title</th><th>Category</th><th>Price</th><th>Seats</th><th>Status</th><th>Actions</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>UI/UX Wireframing Sprint</td><td>UI/UX Design</td><td>₹1,499</td><td>4 / 45</td><td>[● Published]</td><td>[Edit] [Clone] [Delete]</td></tr>
-                <tr><td>Full-Stack MERN Bootcamp</td><td>Web Development</td><td>₹2,999</td><td>8 / 60</td><td>[● Published]</td><td>[Edit] [Clone] [Delete]</td></tr>
-              </tbody>
-            </table>
           </div>
-        </div>
-      </section>
+        </article>
+
+        <!-- Screen 2: Standalone Login / Register -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 02</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Standalone Auth (No Header / Footer)</span>
+            </div>
+            <span class="frame-route">/login · /register</span>
+          </div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/login</div>
+            </div>
+            <div class="viewport" style="justify-content: center">
+              <div style="display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 700">
+                <span>SkillNest</span>
+                <span class="wf-btn wf-btn-outline">← Back to Home</span>
+              </div>
+              <div class="wf-cols-2" style="align-items: stretch">
+                <div class="wf-box" style="background: var(--ink); color: #fff; border-color: var(--ink)">
+                  <div style="font-weight: 700; margin-bottom: 0.45rem">Workspace Portal</div>
+                  <div class="wf-line" style="background: #334155"></div>
+                  <div class="wf-line short" style="background: #334155"></div>
+                  <div style="margin-top: 0.7rem; font-size: 0.66rem; color: #cbd5e1">
+                    ✓ JWT Role Isolation<br />
+                    ✓ Zod Strict Schemas<br />
+                    ✓ Instant Demo Access
+                  </div>
+                </div>
+                <div class="wf-box">
+                  <div style="display: flex; gap: 0.3rem; margin-bottom: 0.55rem">
+                    <span class="wf-btn wf-btn-accent" style="flex: 1; text-align: center">Sign In</span>
+                    <span class="wf-btn wf-btn-outline" style="flex: 1; text-align: center">Register</span>
+                  </div>
+                  <div class="wf-box" style="margin-bottom: 0.4rem; color: var(--muted)">Email Address</div>
+                  <div class="wf-box" style="margin-bottom: 0.5rem; color: var(--muted)">Password (min 8 chars)</div>
+                  <div class="wf-btn wf-btn-accent" style="width: 100%; text-align: center; margin-bottom: 0.45rem">
+                    Sign In to Workspace
+                  </div>
+                  <div style="font-size: 0.64rem; color: var(--muted)">Demo: [Student] [Admin]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Screen 3: Course Listing -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 03</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Course Catalog &amp; Filters</span>
+            </div>
+            <span class="frame-route">/courses</span>
+          </div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/courses</div>
+            </div>
+            <div class="viewport">
+              <div style="display: flex; gap: 0.3rem; flex-wrap: wrap">
+                <span class="wf-btn">All</span>
+                <span class="wf-btn wf-btn-outline">Web Dev</span>
+                <span class="wf-btn wf-btn-outline">UI/UX</span>
+                <span class="wf-btn wf-btn-outline">AI &amp; Data</span>
+                <span class="wf-btn wf-btn-outline">Cloud</span>
+              </div>
+              <div class="wf-box" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 0.35rem; color: var(--muted)">
+                <span>Search...</span>
+                <span>Format v</span>
+                <span>Level v</span>
+                <span>Sort v</span>
+              </div>
+              <div class="wf-cols-3">
+                <div class="wf-box">
+                  <span class="wf-pill">UI/UX</span>
+                  <div class="wf-line dark" style="margin-top: 0.4rem"></div>
+                  <div class="wf-line"></div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem">
+                    <strong>₹1,499</strong>
+                    <span class="wf-btn wf-btn-accent">Explore</span>
+                  </div>
+                </div>
+                <div class="wf-box">
+                  <span class="wf-pill">Web Dev</span>
+                  <div class="wf-line dark" style="margin-top: 0.4rem"></div>
+                  <div class="wf-line"></div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem">
+                    <strong>₹2,999</strong>
+                    <span class="wf-btn wf-btn-accent">Explore</span>
+                  </div>
+                </div>
+                <div class="wf-box">
+                  <span class="wf-pill">Product</span>
+                  <div class="wf-line dark" style="margin-top: 0.4rem"></div>
+                  <div class="wf-line"></div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem">
+                    <strong>Free</strong>
+                    <span class="wf-btn wf-btn-accent">Explore</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Screen 4: Course Detail Page -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 04</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Course Detail &amp; Enrollment</span>
+            </div>
+            <span class="frame-route">/courses/:id</span>
+          </div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/courses/:id</div>
+            </div>
+            <div class="viewport">
+              <div style="font-size: 0.68rem; color: var(--muted)">← Back to Course Catalog</div>
+              <div class="wf-cols-2" style="align-items: start">
+                <div class="wf-box">
+                  <span class="wf-pill">Web Development</span>
+                  <div class="wf-line dark" style="margin-top: 0.45rem"></div>
+                  <div class="wf-line med"></div>
+                  <div class="wf-line short"></div>
+                  <div style="font-weight: 700; margin: 0.55rem 0 0.35rem">Program Syllabus</div>
+                  <div class="wf-box" style="background: var(--sand); margin-bottom: 0.3rem">1. Express &amp; Global Errors</div>
+                  <div class="wf-box" style="background: var(--sand); margin-bottom: 0.3rem">2. MongoDB &amp; JWT Security</div>
+                  <div class="wf-box" style="background: var(--sand)">3. React Workspace &amp; Deploy</div>
+                </div>
+                <div class="wf-box">
+                  <div style="font-size: 0.65rem; color: var(--muted)">Cohort Tuition</div>
+                  <strong style="font-size: 1.05rem">₹2,999</strong>
+                  <div class="wf-line" style="margin-top: 0.5rem"></div>
+                  <div style="font-size: 0.66rem; color: var(--muted); margin-bottom: 0.55rem">
+                    Seats: 58 / 60 available
+                  </div>
+                  <div class="wf-btn wf-btn-accent" style="width: 100%; text-align: center">
+                    Enroll in Cohort
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Screen 5: Student Milestone Flowchart -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 05</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Student Sidebar &amp; Milestone Flowchart</span>
+            </div>
+            <span class="frame-route">/dashboard/milestones</span>
+          </div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/dashboard/milestones</div>
+            </div>
+            <div class="viewport">
+              <div class="wf-sidebar-layout">
+                <div class="wf-sidebar">
+                  <strong style="color: #fff; margin-bottom: 0.25rem">SkillNest</strong>
+                  <div class="wf-side-item">Overview</div>
+                  <div class="wf-side-item">My Courses</div>
+                  <div class="wf-side-item">Browse Catalog</div>
+                  <div class="wf-side-item active">Milestones</div>
+                  <div class="wf-side-item">Account</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem">
+                  <div class="wf-cols-2">
+                    <div class="wf-box" style="text-align: center">
+                      <strong>Mastery Ring</strong>
+                      <div style="width: 48px; height: 48px; border-radius: 50%; border: 6px solid var(--teal); margin: 0.35rem auto; display: grid; place-items: center; font-weight: 800">
+                        75%
+                      </div>
+                    </div>
+                    <div class="wf-box">
+                      <strong>Domain Progress</strong>
+                      <div class="wf-line" style="margin-top: 0.45rem; background: var(--teal); width: 80%"></div>
+                      <div class="wf-line" style="background: var(--accent); width: 55%"></div>
+                    </div>
+                  </div>
+                  <div class="wf-box">
+                    <div style="font-weight: 700; margin-bottom: 0.45rem">Interactive Journey Flowchart</div>
+                    <div class="wf-flow-row">
+                      <div><span class="wf-node done">✓</span>Enrolled</div>
+                      <div><span class="wf-node done">✓</span>Foundations</div>
+                      <div><span class="wf-node done">✓</span>Core Build</div>
+                      <div><span class="wf-node current">75%</span>Capstone</div>
+                      <div><span class="wf-node">100%</span>Certified</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Screen 6: Admin Dashboard -->
+        <article class="frame-card">
+          <div class="frame-meta">
+            <div>
+              <span class="frame-num">SCREEN 06</span>
+              <span class="frame-name" style="margin-left: 0.45rem">Admin Sidebar Console (Role-Isolated)</span>
+            </div>
+            <span class="frame-route">/admin/courses</span>
+          </div>
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-pill">skillnest-platform-one.vercel.app/admin/courses</div>
+            </div>
+            <div class="viewport">
+              <div class="wf-sidebar-layout">
+                <div class="wf-sidebar">
+                  <strong style="color: #fff; margin-bottom: 0.25rem">Admin Console</strong>
+                  <div class="wf-side-item">Admin Overview</div>
+                  <div class="wf-side-item active">Manage Courses</div>
+                  <div class="wf-side-item">Learners Roster</div>
+                  <div class="wf-side-item">Catalog Preview</div>
+                  <div class="wf-side-item">Account</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem">
+                  <div class="wf-cols-3">
+                    <div class="wf-box"><strong>12</strong><br />Offerings</div>
+                    <div class="wf-box"><strong>12</strong><br />Published</div>
+                    <div class="wf-box"><strong>₹18k+</strong><br />Revenue</div>
+                  </div>
+                  <div class="wf-box" style="padding: 0.45rem">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem">
+                      <strong>Catalog CRUD</strong>
+                      <span class="wf-btn wf-btn-accent">+ Create Course</span>
+                    </div>
+                    <table class="wf-table">
+                      <thead>
+                        <tr><th>Program</th><th>Fee</th><th>Status</th><th>Actions</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>UI/UX Sprint</td>
+                          <td>₹1,499</td>
+                          <td><span class="wf-pill">Published</span></td>
+                          <td>Edit · Clone · Del</td>
+                        </tr>
+                        <tr>
+                          <td>MERN Bootcamp</td>
+                          <td>₹2,999</td>
+                          <td><span class="wf-pill">Published</span></td>
+                          <td>Edit · Clone · Del</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </body>
 </html>
