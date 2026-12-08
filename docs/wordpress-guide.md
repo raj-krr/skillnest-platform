@@ -15,7 +15,7 @@
 ### 1. Home (`/` or `Home`)
 - **Hero Headline:** *Launch Career-Ready Tech & Design Skills in Weeks, Not Years*
 - **Subtext:** *SkillNest curates mentor-led short courses and weekend workshops in UI/UX Design, Full-Stack Web Development, and AI/Data.*
-- **Primary CTA Button:** `Explore Live Courses` → link directly to your deployed MERN frontend `/courses` URL.
+- **Primary CTA Button:** `Explore Live Courses` → link directly to `https://skillnest-platform-one.vercel.app/courses`.
 
 ### 2. About (`/about`)
 - **Mission:** *SkillNest helps students and early-career professionals bridge the gap between classroom theory and industry-ready portfolios through compact, project-based sprints.*
@@ -23,7 +23,7 @@
 
 ### 3. Courses (`/courses`)
 - Showcase 3–4 highlighted tracks (UI/UX Wireframing Sprint, Full-Stack MERN Bootcamp, Practical Prompt Engineering, Data Analytics with SQL).
-- Add an **Enroll via SkillNest Platform** button on each card linking to your deployed Vercel MERN app (`/courses`).
+- Add an **Enroll via SkillNest Platform** button on each card linking to `https://skillnest-platform-one.vercel.app/courses`.
 
 ### 4. Contact (`/contact`)
 - Embed a Contact Form (Name, Email, Topic: *Course Inquiry / Workshop Partnership / Support*, Message).

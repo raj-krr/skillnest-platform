@@ -3,7 +3,7 @@
 ## Recommended 9-Page PDF Structure
 
 - **Page 1 — Cover, Live Links & Demo Credentials:**
-  - Assignment title (*SkillNest — Mini Product Platform Challenge*), your name, live WordPress URL, live Vercel MERN Frontend URL, live Render Backend `/api/v1/health` URL, GitHub repository link.
+  - Assignment title (*SkillNest — Mini Product Platform Challenge*), your name, live WordPress URL, live Vercel MERN Frontend URL (`https://skillnest-platform-one.vercel.app/`), live Render Backend URL (`https://skillnest-platform.onrender.com/api/v1/health`), GitHub repository link (`https://github.com/raj-krr/skillnest-platform`).
   - Seeded login credentials (`admin@skillnest.demo` / `AdminPass123!` and `student@skillnest.demo` / `StudentPass123!`).
 - **Pages 2–3 — UI/UX Design & 5-Screen Wireframes:**
   - User journey diagram + screenshots of all 5 wireframe screens from `docs/wireframes/wireframes.html` (or Figma):

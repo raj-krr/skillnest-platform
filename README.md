@@ -4,6 +4,17 @@ A production-grade, full-stack **TypeScript MERN** web platform built for the SM
 
 ---
 
+## Live Deployed Links
+
+| Service | Live URL |
+| --- | --- |
+| **Frontend Application (Vercel)** | https://skillnest-platform-one.vercel.app/ |
+| **Backend REST API (Render)** | https://skillnest-platform.onrender.com/ |
+| **API Health Check** | https://skillnest-platform.onrender.com/api/v1/health |
+| **GitHub Repository** | https://github.com/raj-krr/skillnest-platform |
+
+---
+
 ## Key Highlights & Implemented Features
 
 ### 1. Role-Adaptive Frontend Architecture
@@ -64,7 +75,7 @@ skillnest-platform/
 │   ├── package.json
 │   ├── tsconfig.json                # Strict TypeScript config (ES2022 + NodeNext)
 │   ├── tests/
-│   │   └── api.test.ts              # 9 automated TS tests (Zod, GlobalErrorHandler, RBAC, 404)
+│   │   └── api.test.ts              # 10 automated TS tests (Zod, GlobalErrorHandler, RBAC, CORS, 404)
 │   └── src/
 │       ├── app.ts                   # Express app (helmet, cors, JSON limit, routes, 404, globalErrorHandler)
 │       ├── server.ts                # Bootstrap DB, optional auto-seed, graceful port & signal handling
@@ -171,7 +182,7 @@ npm run dev                # Starts Vite dev server at http://localhost:5173
 
 ### 3. Run Type Checks, Automated Tests & Production Builds
 ```bash
-# Backend typecheck, compiled build & automated tests (9 tests)
+# Backend typecheck, compiled build & automated tests (10 tests)
 cd backend
 npm run typecheck
 npm run build
