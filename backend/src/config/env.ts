@@ -20,7 +20,9 @@ const envSchema = z.object({
     .min(16, "JWT_SECRET must be at least 16 characters")
     .default("skillnest_local_dev_secret_change_in_prod"),
   JWT_EXPIRES_IN: z.string().default("7d"),
-  CORS_ORIGIN: z.string().default("http://localhost:5173"),
+  CORS_ORIGIN: z
+    .string()
+    .default("http://localhost:5173,https://skillnest-platform-one.vercel.app"),
   AUTO_SEED: z
     .enum(["true", "false"])
     .default("false")

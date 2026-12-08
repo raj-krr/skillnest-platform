@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Request, Response } from "express";
 import { z } from "zod";
+import { buildAllowedOrigins } from "../src/app.js";
 import { requireRole } from "../src/middlewares/auth.middleware.js";
 import { globalErrorHandler } from "../src/middlewares/error.middleware.js";
 import { notFoundHandler } from "../src/middlewares/notFound.middleware.js";
@@ -189,4 +190,9 @@ test("requireRole blocks non-admin users with 403 FORBIDDEN", () => {
   assert.ok(forwarded instanceof ApiError);
   assert.equal(forwarded.statusCode, 403);
   assert.equal(forwarded.code, "FORBIDDEN");
+});
+
+test("buildAllowedOrigins includes Vercel production frontend without trailing slash", () => {
+  const allowed = buildAllowedOrigins();
+  assert.ok(allowed.has("https://skillnest-platform-one.vercel.app"));
 });
